@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://balideliverymoneychanger.com/sitemap.xml
