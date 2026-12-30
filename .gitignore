@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .env*
+
+# Static landing pages written by guides.mjs on Vite startup
+/aud-to-idr-bali/index.html
+/money-changer-*/index.html

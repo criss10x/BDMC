@@ -68,3 +68,20 @@ footer h2{max-width:none;margin:18px 0}
 }
 
 .gallery-link{display:flex;width:fit-content;margin:32px auto 12px}
+nav .photo-link{background:var(--ink);color:white;padding:9px 16px;border-radius:30px}
+nav .photo-link:hover{background:var(--green)}
+header nav{align-items:center;gap:clamp(12px,2.6vw,42px);white-space:nowrap}
+.aud-guide{display:inline-block;margin:0 0 24px;border-bottom:1px solid}
+.area-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin:0 0 32px}
+.area-links a,.answers p a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+ header nav{gap:clamp(8px,2.6vw,18px);font-size:clamp(10px,2.8vw,14px)}
+ nav .photo-link{padding:7px 10px}
+}
+@media(max-width:399px){
+ header{padding:0 2vw}
+ header nav{gap:2vw}
+ header .brand{height:40px}
+ header .brand img{width:56px;margin-top:-8px}
+ nav .photo-link{padding:7px}
+}
