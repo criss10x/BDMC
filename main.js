@@ -10,7 +10,8 @@ function light(x,y,z,p){
 }
 light(3,5,-3,2.6)
 const key=light(-4,7,3,2)
-const {bike,lid,wheels,eyes,head,hip,kamen,knot,arms,legs,helmet,bun,scooter}=build(root)
+const {cash,bike,lid,wheels,eyes,head,hip,kamen,knot,arms,legs,helmet,bun,scooter}=build(root)
+const palm=new T.Vector3()
 const ctx=document.createElement('canvas').getContext('2d')
 ctx.canvas.width=ctx.canvas.height=128
 const grad=ctx.createRadialGradient(64,64,0,64,64,64)
@@ -48,14 +49,25 @@ function pose(y,t){
  }
  feet.position.set(hip.position.x,0,hip.position.z)
  feet.material.opacity=stand
- for(const {arm,s} of arms){
- const wave=s===1?greet:0
+ const offer=smooth(y,.69,.99)*(1-smooth(y,1.13,1.47))
+ const show=smooth(offer,.48,.88)
+ cash.visible=show>0
+ cash.scale.setScalar(show)
+ for(const {arm,s,thumb} of arms){
+ const wave=s===1?greet*(1-offer):0
  const lower=smooth(y,.07,.39)
  arm.rotation.order='YXZ'
- arm.rotation.y=wave*1.47
- arm.rotation.z=lower*1.25-wave*(2.35+.19*Math.sin(5*t))
- arm.rotation.x=-s*.064*lower
- arm.scale.setScalar(1-.24*lower+.075*wave)
+ arm.rotation.y=wave*1.47-s*.23*offer
+ arm.rotation.z=lower*1.25-wave*(2.35+.19*Math.sin(5*t))-offer*(1.39+.021*Math.sin(t*2.4))
+ arm.rotation.x=-s*.064*lower*(1-offer)
+ arm.scale.setScalar(1-.24*lower+.075*wave+.15*offer)
+ thumb.visible=show>0
+ if(s===1 && cash.visible){
+  // Follow the midpoint of the two mirrored grips, including the idle motion.
+  arm.updateMatrix()
+  palm.set(-.977,-.295,.238).applyMatrix4(arm.matrix)
+  cash.position.set(palm.x-.26,palm.y-1.46+.092,0)
+ }
  }
  const remove=smooth(y,.63,.86)
  helmet.visible=remove<1
@@ -99,13 +111,13 @@ function launch(){
  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
  }).observe(canvas)
  document.body.classList.add('animated')
- const footer=$('#delivery')
+ const gallery=$('#photos')
  const panels=document.querySelectorAll('section>div')
  let wheelAngle=0
  let last=performance.now(),t=0
  function frame(now){
  const dt=Math.min(.05,(now-last)*.001);last=now
- if(footer.getBoundingClientRect().top<=64){requestAnimationFrame(frame);return}
+ if(gallery.getBoundingClientRect().top<=64){requestAnimationFrame(frame);return}
  if(!paused)t+=dt
  const y=Math.min(2,Math.max(0,scrollY/$('#home').offsetHeight))
  const mobile=innerWidth<=760 && innerHeight>620

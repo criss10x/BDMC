@@ -23,6 +23,34 @@ const decal=new T.MeshBasicMaterial({map:logo,transparent:true,depthWrite:false}
 function badge(p,x,y,z,size,ry){
  const mark=mesh(p,new T.PlaneGeometry(size,size),decal,x,y,z);mark.rotation.y=ry;return mark
 }
+// A stylised rupiah prop, with a simple sun motif and a denomination.
+function makeCash(parent){
+ const cash=group(parent,0,0,0)
+ const stack=group(cash,0,0,0)
+ stack.rotation.order='YXZ'
+ stack.rotation.y=-pi/2
+ stack.rotation.x=-.48
+ const c=document.createElement('canvas')
+ c.width=512;c.height=224
+ const ctx=c.getContext('2d')
+ ctx.fillStyle='#dc3044';ctx.fillRect(0,0,512,224)
+ ctx.fillStyle='#ff9b8c';ctx.beginPath();ctx.arc(100,108,73,0,2*pi);ctx.fill()
+ ctx.fillStyle='#b91e35'
+ for(let i=0;i<6;i++){
+  ctx.beginPath();ctx.ellipse(100+29*Math.cos(i*pi/3),108+29*Math.sin(i*pi/3),25,12,i*pi/3,0,2*pi);ctx.fill()
+ }
+ ctx.fillStyle='#fff3de';ctx.font='bold 80px Arial';ctx.fillText('100.000',177,115,282)
+ ctx.font='bold 40px Arial';ctx.fillText('Rp',181,48)
+ const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
+ map.anisotropy=4
+ for(let i=0;i<4;i++){
+  const note=group(stack,0,.012*i,-.021*i)
+  note.rotation.z=-i*.057
+  box(note,i%2?0xff8682:0xd02740,0,0,0,.85,.378,.02,.009)
+  if(!i)mesh(note,new T.PlaneGeometry(.836,.366),new T.MeshBasicMaterial({map}),0,0,.011)
+ }
+ return cash
+}
 export function build(world){
  const root=group(world,0,0,0)
  const wheels=[]
@@ -111,7 +139,8 @@ export function build(world){
  box(rider,pink,.328,1.477,.437,.132,.442,.064).rotation.z=.334
  for(const s of [-1,1]){
  const arm=group(rider,.289,2.067,s*.336)
- arms.push({s,arm})
+ const thumb=oval(arm,skin,-.975,-.218,s*.174,.083,.049,.055)
+ arms.push({s,arm,thumb})
  line(arm,yellow,.13,[0,0,0],[-.26,-.184,s*.128],[-.639,-.257,s*.192])
  oval(arm,yellow,0,0,0,.145)
  line(arm,skin,.082,[-.625,-.257,.192*s],[-.9,-.294,.227*s])
@@ -166,5 +195,5 @@ export function build(world){
  oval(head,white,.617+.093*Math.sin(a),.016+.093*Math.cos(a),.615,.053,.097,.036).rotation.z=-a
  }
  oval(head,yellow,.617,.016,.658,.05)
- return {kamen,knot,wheels,bike,lid,head,eyes,arms,legs,hip,helmet,bun,scooter:root}
+ return {cash:makeCash(hip),kamen,knot,wheels,bike,lid,head,eyes,arms,legs,hip,helmet,bun,scooter:root}
 }
